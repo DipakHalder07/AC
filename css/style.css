@@ -107,6 +107,15 @@ p { margin: 0 0 1em; }
   .nav .btn { margin-top: 12px; width: 100%; }
 }
 
+/* Small laptops and tablets: keep the menu on one line */
+@media (min-width: 861px) {
+  .nav a { white-space: nowrap; }
+}
+@media (min-width: 861px) and (max-width: 1020px) {
+  .nav ul { gap: 16px; }
+  .logo small { display: none; }
+}
+
 /* ---------- Hero ---------- */
 .hero {
   background:
@@ -199,6 +208,18 @@ p { margin: 0 0 1em; }
 @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; gap: 24px; } }
 
 /* ---------- Brands + areas ---------- */
+/* Logo grid: the 1px gaps show the line colour, so only the inner lines appear */
+.brand-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: #bccbd3; }
+.brand-grid li { background: #fff; height: 112px; padding: 0 16px; display: grid; place-items: center; }
+.brand-grid img { width: 100%; max-width: 116px; height: 46px; object-fit: contain; }
+.brand-grid span { font-size: 1.3rem; font-weight: 800; color: var(--navy); text-align: center; line-height: 1.15; }
+@media (max-width: 860px) {
+  .brand-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .brand-grid li { height: 92px; padding: 0 12px; }
+  .brand-grid img { height: 40px; }
+  .brand-grid span { font-size: 1.1rem; }
+}
+
 .chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
 .chips li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: .95rem; }
 .chips a { text-decoration: none; color: var(--text); }
@@ -234,6 +255,26 @@ p { margin: 0 0 1em; }
 .contact-list li { display: flex; gap: 12px; align-items: flex-start; }
 .contact-list svg { width: 22px; height: 22px; color: var(--blue); flex: none; margin-top: 3px; }
 .contact-list strong { display: block; color: var(--navy); }
+
+/* ---------- Blog ---------- */
+.blog-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.card__title { font-size: 1.15rem; margin-bottom: 8px; }
+.card__title a { color: var(--navy); text-decoration: none; }
+.card__title a:hover { color: var(--blue); text-decoration: underline; }
+.post { padding: 44px 0 56px; }
+.post__wrap { max-width: 740px; }
+.post h1 { font-size: clamp(1.8rem, 4.4vw, 2.6rem); }
+.post h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); margin-top: 1.6em; }
+.post h3 { margin-top: 1.3em; margin-bottom: .3em; }
+.post ol, .post ul { padding-left: 1.3em; margin: 0 0 1em; }
+.post li { margin-bottom: .5em; }
+.post__meta { color: var(--muted); font-size: .92rem; }
+.post__img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); margin-bottom: 24px; background: var(--ice); }
+.post__lead { font-size: 1.15rem; }
+.post__box { background: var(--ice); border-radius: 10px; padding: 14px 18px; }
+.post .table-scroll { margin: 0 0 1.4em; }
+.post__cta { background: var(--ice); border-radius: var(--radius); padding: 24px; margin-top: 36px; }
+.post__cta h2 { margin-top: 0; }
 
 /* ---------- Footer ---------- */
 .footer { background: #061a2e; color: #a9bfd6; padding: 48px 0 28px; margin-top: 64px; font-size: .95rem; }
